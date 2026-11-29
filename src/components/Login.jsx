@@ -8,13 +8,24 @@ const Login = ({ onLogin }) => {
   const [errorMsg, setErrorMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+  // Ganti kredensial di bawah sesuai akun demo di database/backend kamu
+  const handleFillDemo = (role) => {
+    setErrorMsg('');
+    if (role === 'admin') {
+      setUsername('admin');
+      setPassword('admin123');
+    } else {
+      setUsername('kasir');
+      setPassword('kasir123');
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
     setIsLoading(true);
 
     try {
-      // Tembak API Login Node.js
       const response = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -29,12 +40,11 @@ const Login = ({ onLogin }) => {
         return;
       }
 
-      // Simpan data login ke LocalStorage
       localStorage.setItem('simbara_token', data.token);
       localStorage.setItem('simbara_user', JSON.stringify(data.user));
 
       setIsLoading(false);
-      onLogin(data.user); // Kirim data user yang login ke App.jsx
+      onLogin(data.user);
     } catch (error) {
       setErrorMsg('Gagal terhubung ke server backend.');
       setIsLoading(false);
@@ -68,7 +78,7 @@ const Login = ({ onLogin }) => {
               <input 
                 type="text" 
                 required
-                placeholder="Masukkan username kasir"
+                placeholder="Masukkan username atau email"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full bg-gray-50 border border-gray-200 text-sm text-gray-800 rounded-xl py-3 pl-11 pr-4 focus:outline-none focus:border-[#F3AB33] focus:ring-1 focus:ring-[#F3AB33] transition-all"
@@ -101,7 +111,41 @@ const Login = ({ onLogin }) => {
           </button>
         </form>
 
-        <p className="text-[11px] text-gray-400 mt-6 text-center">
+        {/* AKUN DEMO */}
+        <div className="w-full mt-6 pt-5 border-t border-gray-100">
+          <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider text-center mb-2.5">
+            Demo Access (Klik untuk Isi Otomatis)
+          </p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => handleFillDemo('admin')}
+              className="flex flex-col items-start p-2.5 rounded-xl border border-amber-200/80 bg-amber-50/40 hover:bg-amber-50 hover:border-[#F3AB33] transition-all text-left group"
+            >
+              <span className="text-xs font-bold text-gray-800 group-hover:text-[#D9911A]">
+                Admin (Full Access)
+              </span>
+              <span className="text-[10px] text-gray-500 mt-0.5">
+                admin / admin123
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleFillDemo('kasir')}
+              className="flex flex-col items-start p-2.5 rounded-xl border border-gray-200 bg-gray-50/60 hover:bg-gray-100/80 hover:border-gray-300 transition-all text-left group"
+            >
+              <span className="text-xs font-bold text-gray-800">
+                Kasir (POS Access)
+              </span>
+              <span className="text-[10px] text-gray-500 mt-0.5">
+                kasir / kasir123
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <p className="text-[11px] text-gray-400 mt-5 text-center">
           Lupa kata sandi? Hubungi Manager / Supervisor.
         </p>
 

@@ -1,16 +1,48 @@
-# React + Vite
+# Simbara Coffee — Point of Sales & Cashier System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi Point of Sales (POS) dan kasir berbasis web yang dibangun sebagai proyek akhir (Final Project) program **Fullstack Web Development Bootcamp Aksademy**. Dirancang untuk membantu operasional kedai kopi mulai dari transaksi kasir, pemantauan stok *real-time*, hingga pengelolaan sistem oleh admin.
 
-Currently, two official plugins are available:
+## Live Demo
+- **Frontend**: [https://cashier-simbara.vercel.app](https://cashier-simbara.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Demo Credentials
+> Gunakan kredensial berikut untuk mencoba aplikasi secara langsung (atau gunakan fitur **Demo Access** di halaman login).
 
-## React Compiler
+| Role | Username / Email | Password | Akses |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin` | `admin123` | Kontrol penuh (kelola menu, stok, laporan, pengguna, dan fitur sistem) |
+| **Kasir** | `kasir1` | `kasir123` | Operasional POS (transaksi penjualan, cek stok & notifikasi shift) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fitur Utama
+- **Autentikasi & Role-Based Access**: Pemisahan hak akses antara *Admin* (manajemen sistem penuh) dan *Kasir* (operasional transaksi).
+- **Quick Demo Access**: Fitur isi otomatis akun demo (*Admin* & *Kasir*) pada halaman login untuk mempermudah pengujian.
+- **Pencarian & Katalog Menu**: Pencarian item menu cepat dan alur transaksi kasir yang responsif.
+- **Notifikasi Stok Real-Time**: Peringatan otomatis untuk stok menipis atau habis beserta info shift aktif.
+- **Manajemen Operasional (Admin)**: Pengelolaan data produk, stok, dan kontrol sistem secara menyeluruh.
 
-## Expanding the ESLint configuration
+## Tech Stack
+- **Frontend**: React, Vite, Tailwind CSS, React Icons
+- **Backend & Database**: REST API terpisah (Node.js / Express.js & Relational Database)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Menjalankan Frontend Secara Lokal
+
+Repositori ini berisi kode **frontend** (React + Vite) dan membutuhkan **backend API** yang berjalan terpisah untuk autentikasi dan data transaksi.
+
+1. **Clone repositori**
+
+    git clone https://github.com/imrand8/web_cashier.git
+    cd web_cashier
+
+2. **Install dependensi**
+
+    npm install
+
+3. **Konfigurasi Environment Variable** 
+
+    Buat file `.env` di root proyek dan isi dengan:
+        VITE_API_URL=http://localhost:5000
+
+4. **Jalankan server pengembangan**
+
+    npm run dev
+    

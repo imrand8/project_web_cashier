@@ -15,7 +15,7 @@ const Login = ({ onLogin }) => {
       setUsername('admin');
       setPassword('admin123');
     } else {
-      setUsername('kasir');
+      setUsername('kasir1');
       setPassword('kasir123');
     }
   };
@@ -107,7 +107,7 @@ const Login = ({ onLogin }) => {
             className="w-full bg-[#F3AB33] hover:bg-[#EAA121] text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-lg shadow-[#F3AB33]/30 active:scale-95 flex items-center justify-center gap-2 mt-6 disabled:opacity-60"
           >
             <FiCoffee className="text-lg" />
-            <span>{isLoading ? 'Memproses...' : 'Masuk ke Kasir'}</span>
+            <span>{isLoading ? 'Memproses...' : 'Login'}</span>
           </button>
         </form>
 
